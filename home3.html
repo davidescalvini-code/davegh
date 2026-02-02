@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clearline Data</title>
+
+ <!-- Favicon -->
+    
+  <link rel="icon" type="image/png" sizes="32x32" href="oie_QJluT4IharbW.png">
+  <link rel="shortcut icon" href="favicon.ico">
+    
+
+  <!-- Bootstrap 5 CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  >
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #1f2933;
+    }
+
+
+/* classe animazione scrolling */
+
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* delay per card successive */
+.service-card.fade-in:nth-child(1) { transition-delay: 0.1s; }
+.service-card.fade-in:nth-child(2) { transition-delay: 0.3s; }
+.service-card.fade-in:nth-child(3) { transition-delay: 0.5s; }
+
+
+/*
+.hero {
+      padding: 6rem 1rem;
+      background: linear-gradient(135deg, #0f172a, #020617);
+      color: #f8fafc;
+    } */
+      
+.hero .container {
+  max-width: 820px;
+}
+      
+      
+.hero h1 {
+  letter-spacing: -0.02em;
+}
+
+    
+.hero {
+  padding: 9rem 1rem 7rem;
+  color: #f8fafc;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+
+  background:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px),
+    radial-gradient(circle at 15% 25%, rgba(56,189,248,0.18), transparent 40%),
+    radial-gradient(circle at 85% 75%, rgba(99,102,241,0.18), transparent 40%),
+    linear-gradient(135deg, #0b1220, #020617);
+
+  background-size: 40px 40px, 40px 40px, auto, auto, auto;
+}
+
+/* larghezza controllata = subito più design */
+.hero .container {
+  max-width: 860px;
+}
+
+/* Titolo più importante */
+.hero h1 {
+  font-size: clamp(2.5rem, 4vw, 3.7rem);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+/* sottotitolo più elegante */
+.hero p {
+  font-size: 1.15rem;
+  color: #cbd5e1;
+}
+
+/* bottone più moderno */
+.hero .btn {
+  padding: 0.8rem 1.6rem;
+  font-weight: 500;
+  border-radius: 0.6rem;
+}
+
+/* micro-animazione ingresso */
+.hero > .container {
+  opacity: 0;
+  transform: translateY(25px);
+  animation: heroReveal 1s ease-out forwards;
+}
+
+@keyframes heroReveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+      
+.hero-badge {
+  background: rgba(56,189,248,0.12);
+  color: #38bdf8;
+  border: 1px solid rgba(56,189,248,0.25);
+  padding: 0.35rem 0.7rem;
+  font-weight: 500;
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+  display: inline-block;
+  margin-bottom: 0.6rem;
+}
+
+.hero-title {
+  font-size: clamp(2.8rem, 4.5vw, 4rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+
+      
+.hero p {
+  max-width: 620px;
+  margin-inline: auto;
+}
+
+.hero-title span {
+  color: #38bdf8;
+  position: relative;
+}
+    .hero h1 span {
+      color: #38bdf8;
+    }
+
+    .section-padding {
+      padding: 4rem 1rem;
+    }
+
+.service-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: none;
+  border-radius: 1rem;
+  padding: 2rem;
+  height: 100%;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+  transition: transform 0.4s ease, box-shadow 0.4s ease, background 0.4s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 35px rgba(0,0,0,0.08);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.service-card h5 {
+  font-weight: 600;
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.service-card p {
+  color: #cbd5e1;
+}
+      
+      
+.carousel-item .d-flex {
+  gap: 3rem;   /* anche 4rem se vuoi ultra-minimal */
+}
+
+.client-logo {
+  max-height: 40px;      /* ⬅️ più elegante */
+  opacity: 0.6;
+  filter: grayscale(100%);
+  transition: opacity 0.2s ease, transform 0.2s ease, filter 0.2s ease;
+}
+
+.client-logo:hover {
+  opacity: 0.9;
+  filter: grayscale(0%);
+  transform: scale(1.03);
+}
+
+
+.badge-tech {
+  background-color: rgba(56,189,248,0.12);
+  color: #38bdf8;
+  font-weight: 500;
+  border-radius: 999px;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+}
+
+
+    .badge-tech {
+      background-color: #e0f2fe;
+      color: #0369a1;
+      font-weight: 500;
+    }
+
+    footer {
+      background-color: #020617;
+      color: #cbd5e1;
+    }
+
+    footer a {
+      color: #7dd3fc;
+      text-decoration: none;
+    }
+      
+  </style>
+</head>
+<body>
+
+    
+    
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom fixed-top">
+  <div class="container">
+      
+    <!-- Logo -->
+    <a class="navbar-brand" href="index.html">
+      <img src="logo_clear2.png" alt="Clearline" height="50">
+    </a>
+      
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="#approach">Approach</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero text-center">
+  <div class="container">
+      
+      <!-- budege -->
+
+    <div class="mb-4">
+      <span class="badge hero-badge">
+        Data • Analytics • Business Intelligence
+      </span>
+    </div>
+      <!--       -->
+
+      
+    <h1 class="hero-title mb-4">
+      Data that <span>drives decisions</span>
+    </h1>
+    <p class="lead mb-5">
+      Freelance data consulting for teams who need clarity, speed, and modern analytics.
+    </p>
+    <a href="#contact" class="btn btn-primary btn-lg px-4">
+      Start a conversation
+    </a>
+  </div>
+</section>
+    
+
+<!-- Services -->
+<section id="services" class="section-padding">
+  <div class="container">
+    <div class="row mb-5 fade-in">
+      <div class="col text-center">
+        <h2 class="fw-semibold">Services</h2>
+        <p class="text-muted mt-2">
+          Practical data solutions, tailored to your business.
+        </p>
+      </div>
+    </div>
+
+<div class="row g-4">
+  <div class="col-md-4">
+    <div class="service-card fade-in">
+      <span class="badge badge-tech mb-3">Analytics</span>
+      <h5 class="mt-3">Data Analysis</h5>
+      <p class="text-muted">
+        From exploratory analysis to actionable insights that support real business decisions.
+      </p>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="service-card fade-in">
+      <span class="badge badge-tech mb-3">Engineering</span>
+      <h5 class="mt-3">Data Pipelines</h5>
+      <p class="text-muted">
+        Clean, reliable data pipelines using modern tools and best practices.
+      </p>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="service-card fade-in">
+      <span class="badge badge-tech mb-3">Strategy</span>
+      <h5 class="mt-3">Decision Support</h5>
+      <p class="text-muted">
+        Metrics, dashboards, and frameworks designed for executives and operators.
+      </p>
+    </div>
+  </div>
+</div>
+
+  </div>
+</section>
+    
+<!-- Case Studies Preview -->
+<section class="section-padding">
+  <div class="container">
+    <div class="row mb-5 fade-in">
+      <div class="col text-center">
+        <h2 class="fw-semibold">Case studies</h2>
+        <p class="text-muted mt-2">
+          A selection of recent work and outcomes.
+        </p>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="service-card fade-in">
+          <h6 class="text-uppercase text-muted">B2B SaaS</h6>
+          <h5 class="mt-2">Revenue analytics overhaul</h5>
+          <p class="text-muted">
+            Built a unified metrics layer and executive dashboard, improving forecast accuracy and sales alignment.
+          </p>
+          <a href="case-studies.html" class="text-decoration-none fw-medium">
+            View case →
+          </a>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="service-card fade-in">
+          <h6 class="text-uppercase text-muted">Marketplace</h6>
+          <h5 class="mt-2">Customer cohort analysis</h5>
+          <p class="text-muted">
+            Identified churn drivers and retention levers through behavioral cohort analysis.
+          </p>
+          <a href="case-studies.html" class="text-decoration-none fw-medium">
+            View case →
+          </a>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="service-card fade-in">
+          <h6 class="text-uppercase text-muted">Enterprise</h6>
+          <h5 class="mt-2">Modern data pipeline</h5>
+          <p class="text-muted">
+            Replaced legacy ETL with a scalable cloud-based pipeline using modern tooling.
+          </p>
+          <a href="case-studies.html" class="text-decoration-none fw-medium">
+            View case →
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Client Logos Slider -->
+<section class="section-padding bg-light text-center fade-in">
+  <div class="container">
+    <h2 class="fw-semibold mb-3">Experience includes work with teams at:</h2>
+    <p class="text-muted mb-4">
+      Trusted by teams across industries.
+    </p>
+
+    <div id="clientCarousel" class="carousel slide" data-bs-ride="carousel">
+      <div class="carousel-inner">
+
+        <div class="carousel-item active">
+          <div class="d-flex justify-content-center align-items-center gap-4 flex-wrap">
+            <img src="Juventus.png" class="client-logo" alt="Client 1">
+            <img src="logo-client2.png" class="client-logo" alt="Client 2">
+            <img src="logo-client3.png" class="client-logo" alt="Client 3">
+          </div>
+        </div>
+
+        <div class="carousel-item">
+          <div class="d-flex justify-content-center align-items-center gap-4 flex-wrap">
+            <img src="Logo_Edison_EDF_Group.png" class="client-logo" alt="Client 4">
+            <img src="Enel_Group_logo.png" class="client-logo" alt="Client 5">
+            <img src="NTT-Data.png" class="client-logo" alt="Client 6">
+          </div>
+        </div>
+
+      </div>
+
+      <button class="carousel-control-prev" type="button" data-bs-target="#clientCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#clientCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+      </button>
+    </div>
+  </div>
+
+  <style>
+    .client-logo {
+      max-height: 60px;
+      opacity: .9;
+      transition: 0.1s ease;
+    }
+    .client-logo:hover {
+      opacity: 1;
+      transform: scale(1.05);
+    }
+    .client-logos {
+      gap: 20rem;          /* ⬅️ increase distance here */
+    }
+  </style>
+</section>
+
+
+<!-- Approach -->
+<section id="approach" class="section-padding bg-light fade-in">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-md-6 mb-4 mb-md-0">
+        <h2 class="fw-semibold">A boutique approach</h2>
+        <p class="text-muted mt-3">
+          I work closely with a small number of clients at a time. No layers, no handoffs—just
+          direct collaboration and thoughtful execution.
+        </p>
+        <ul class="text-muted">
+          <li>Senior-level expertise</li>
+          <li>Clear communication</li>
+          <li>Modern tools, sensible architecture</li>
+        </ul>
+      </div>
+      <div class="col-md-6">
+        <div class="p-4 border rounded-3 bg-white">
+          <p class="mb-2 fw-medium">Core stack</p>
+          <p class="text-muted mb-0">
+            Python · SQL · dbt · BigQuery · Snowflake · Looker · Power BI · AWS
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact / CTA -->
+<section id="contact" class="section-padding text-center fade-in">
+  <div class="container">
+    <h2 class="fw-semibold mb-3">Let’s talk</h2>
+    <p class="text-muted mb-4">
+      Have a data problem worth solving? I’d love to hear about it.
+    </p>
+    <a href="mailto:hello@yourdomain.com" class="btn btn-outline-primary btn-lg">
+      hello@yourdomain.com
+    </a>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="py-4">
+  <div class="container text-center">
+    <small>
+      © 2026  Clearline Data · Built with clarity and care
+    </small>
+  </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    
+<!-- animation script -->
+<script>
+const elements = document.querySelectorAll('.fade-in');
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, {
+  threshold: 0.2
+});
+
+elements.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
+
+<!-- 
+
+How to customize quickly
+
+Branding: Change the firm name, email, and accent color (#38bdf8)
+
+Tone: Adjust hero headline to sound more technical or more business-oriented
+
+Credibility: Add a small “Selected clients” or “Previously at” section if you want
+
+Solo vs firm: Replace “I work closely…” with “We work closely…” if needed
+
+If you want, I can:
+
+Make this even more minimal
+
+Add a case studies section
+
+Convert it into a multi-page structure
+
+Match the aesthetic of a specific consulting site you like
+
+............
+per multipage website
+............
+
+<ul class="navbar-nav ms-auto">
+  <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+  <li class="nav-item"><a class="nav-link" href="case-studies.html">Case Studies</a></li>
+  <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+</ul>
+
+
+-->
+
+
